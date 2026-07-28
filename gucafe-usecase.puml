@@ -1,0 +1,111 @@
+@startuml
+title Sơ bộ Use Case - Hệ thống tìm quán cafe theo gu
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor white
+  BorderColor #1F2937
+  ArrowColor #374151
+}
+skinparam actor {
+  BorderColor #111827
+  FontColor #111827
+}
+skinparam rectangle {
+  BorderColor #2563EB
+  FontColor #1D4ED8
+}
+
+actor "Khách / User" as Guest
+actor "Người dùng\nđã đăng nhập" as Member
+actor "Admin" as Admin
+
+Member --|> Guest
+
+rectangle "GuCafe Finder System" {
+
+  package "Duyệt & Tìm kiếm" {
+    usecase "Xem bản đồ quán cafe" as UC_Map
+    usecase "Tìm kiếm quán" as UC_Search
+    usecase "Lọc theo gu" as UC_FilterVibe
+    usecase "Lọc theo khoảng cách /\ngiá / mở cửa" as UC_FilterBasic
+    usecase "Xem danh sách quán" as UC_List
+    usecase "Xem chi tiết quán" as UC_Detail
+    usecase "Xem hình ảnh quán" as UC_Images
+    usecase "Xem tiện ích & giờ mở cửa" as UC_Amenities
+    usecase "Mở chỉ đường" as UC_Directions
+    usecase "Mở fanpage / TikTok /\nInstagram" as UC_Social
+  }
+
+  package "Tài khoản người dùng" {
+    usecase "Đăng ký" as UC_Register
+    usecase "Đăng nhập" as UC_Login
+    usecase "Đăng xuất" as UC_Logout
+    usecase "Lưu quán yêu thích" as UC_Favorite
+    usecase "Đánh giá / review quán" as UC_Review
+    usecase "Báo cáo thông tin sai" as UC_Report
+  }
+
+  package "Quản trị hệ thống" {
+    usecase "Đăng nhập quản trị" as UC_AdminLogin
+    usecase "Quản lý quán cafe\n(CRUD)" as UC_ManageCafe
+    usecase "Quản lý hình ảnh quán" as UC_ManageImages
+    usecase "Quản lý social links" as UC_ManageSocial
+    usecase "Quản lý tiện ích &\ngiờ mở cửa" as UC_ManageAmenities
+    usecase "Quản lý vibe /\nđiểm gu quán" as UC_ManageVibe
+    usecase "Import dữ liệu quán" as UC_Import
+  }
+}
+
+note right of UC_Map
+Phase 0-1 public discovery và
+Phase 2 admin đã triển khai.
+Tài khoản khách, favorite, review,
+report vẫn thuộc phase sau.
+end note
+
+Guest --> UC_Map
+Guest --> UC_Search
+Guest --> UC_FilterVibe
+Guest --> UC_FilterBasic
+Guest --> UC_List
+Guest --> UC_Detail
+Guest --> UC_Register
+Guest --> UC_Login
+
+Member --> UC_Logout
+Member --> UC_Favorite
+Member --> UC_Review
+Member --> UC_Report
+
+Admin --> UC_AdminLogin
+Admin --> UC_ManageCafe
+Admin --> UC_ManageImages
+Admin --> UC_ManageSocial
+Admin --> UC_ManageAmenities
+Admin --> UC_ManageVibe
+Admin --> UC_Import
+
+UC_Search .> UC_List : <<include>>
+UC_FilterVibe .> UC_List : <<include>>
+UC_FilterBasic .> UC_List : <<include>>
+
+UC_Detail .> UC_Images : <<include>>
+UC_Detail .> UC_Amenities : <<include>>
+
+UC_Directions .> UC_Detail : <<extend>>
+UC_Social .> UC_Detail : <<extend>>
+UC_Favorite .> UC_Detail : <<extend>>
+UC_Review .> UC_Detail : <<extend>>
+UC_Report .> UC_Detail : <<extend>>
+
+UC_ManageImages .> UC_ManageCafe : <<extend>>
+UC_ManageSocial .> UC_ManageCafe : <<extend>>
+UC_ManageAmenities .> UC_ManageCafe : <<extend>>
+UC_ManageVibe .> UC_ManageCafe : <<extend>>
+UC_Import .> UC_ManageCafe : <<extend>>
+
+@enduml

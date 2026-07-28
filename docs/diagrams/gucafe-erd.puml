@@ -1,0 +1,203 @@
+@startuml
+title ERD sơ bộ - Hệ thống tìm quán cafe theo gu
+
+hide circle
+hide methods
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam entity {
+  BackgroundColor white
+  BorderColor #1F2937
+  HeaderBackgroundColor #2563EB
+  HeaderFontColor white
+  FontColor #111827
+}
+
+entity USERS {
+  * user_id : UUID <<PK>>
+  --
+  full_name : VARCHAR(150)
+  email : VARCHAR(255) <<UNIQUE>>
+  password_hash : TEXT
+  role : VARCHAR(20)
+  is_active : BOOLEAN
+  last_login_at : TIMESTAMPTZ?
+  avatar_url : TEXT?
+  created_at : TIMESTAMPTZ
+  updated_at : TIMESTAMPTZ
+}
+
+entity CAFES {
+  * cafe_id : UUID <<PK>>
+  --
+  created_by : UUID? <<FK>>
+  updated_by : UUID? <<FK>>
+  name : VARCHAR(200)
+  slug : VARCHAR(220) <<UNIQUE>>
+  description : TEXT?
+  address : TEXT
+  ward : VARCHAR(100)?
+  district : VARCHAR(100)?
+  city : VARCHAR(100)
+  location : GEOGRAPHY(POINT, 4326)
+  price_min : INTEGER?
+  price_max : INTEGER?
+  avg_rating : DECIMAL(2,1)
+  cover_image_url : TEXT?
+  google_maps_url : TEXT?
+  status : VARCHAR(30)
+  last_verified_at : TIMESTAMPTZ?
+  created_at : TIMESTAMPTZ
+  updated_at : TIMESTAMPTZ
+}
+
+entity CAFE_IMAGES {
+  * image_id : UUID <<PK>>
+  --
+  cafe_id : UUID <<FK>>
+  image_url : TEXT
+  source_type : VARCHAR(30)
+  caption : VARCHAR(255)?
+  is_cover : BOOLEAN
+  sort_order : INTEGER
+  created_at : TIMESTAMPTZ
+}
+
+entity CAFE_SOCIAL_LINKS {
+  * social_id : UUID <<PK>>
+  --
+  cafe_id : UUID <<FK>>
+  platform : VARCHAR(30)
+  url : TEXT
+  is_official : BOOLEAN
+  created_at : TIMESTAMPTZ
+}
+
+entity OPENING_HOURS {
+  * opening_hour_id : UUID <<PK>>
+  --
+  cafe_id : UUID <<FK>>
+  day_of_week : SMALLINT
+  open_time : TIME?
+  close_time : TIME?
+  is_closed : BOOLEAN
+}
+
+entity AMENITIES {
+  * amenity_id : UUID <<PK>>
+  --
+  name : VARCHAR(100) <<UNIQUE>>
+  icon : VARCHAR(100)?
+  description : TEXT?
+}
+
+entity CAFE_AMENITIES {
+  * cafe_id : UUID <<PK, FK>>
+  * amenity_id : UUID <<PK, FK>>
+  --
+  available : BOOLEAN
+  notes : TEXT?
+}
+
+entity VIBE_TAGS {
+  * vibe_tag_id : UUID <<PK>>
+  --
+  code : VARCHAR(50) <<UNIQUE>>
+  name : VARCHAR(100)
+  description : TEXT?
+}
+
+entity CAFE_VIBE_SCORES {
+  * cafe_id : UUID <<PK, FK>>
+  * vibe_tag_id : UUID <<PK, FK>>
+  --
+  score : DECIMAL(4,3)
+  source : VARCHAR(30)
+  updated_at : TIMESTAMPTZ
+}
+
+entity REVIEWS {
+  * review_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  cafe_id : UUID <<FK>>
+  rating : SMALLINT
+  comment : TEXT?
+  visit_purpose : VARCHAR(50)?
+  status : VARCHAR(30)
+  created_at : TIMESTAMPTZ
+  updated_at : TIMESTAMPTZ
+}
+
+entity FAVORITES {
+  * user_id : UUID <<PK, FK>>
+  * cafe_id : UUID <<PK, FK>>
+  --
+  created_at : TIMESTAMPTZ
+}
+
+entity REPORTS {
+  * report_id : UUID <<PK>>
+  --
+  user_id : UUID <<FK>>
+  cafe_id : UUID <<FK>>
+  handled_by : UUID? <<FK>>
+  report_type : VARCHAR(50)
+  description : TEXT
+  status : VARCHAR(30)
+  created_at : TIMESTAMPTZ
+  handled_at : TIMESTAMPTZ?
+}
+
+entity SCHEMA_MIGRATIONS {
+  * version : VARCHAR(20) <<PK>>
+  --
+  name : VARCHAR(255)
+  checksum : CHAR(64)
+  applied_at : TIMESTAMPTZ
+}
+
+entity ADMIN_AUDIT_LOG {
+  * audit_id : UUID <<PK>>
+  --
+  actor_id : UUID <<FK>>
+  action : VARCHAR(30)
+  entity_type : VARCHAR(50)
+  entity_id : UUID
+  created_at : TIMESTAMPTZ
+}
+
+USERS ||--o{ CAFES : creates
+USERS |o--o{ CAFES : updates
+USERS ||--o{ ADMIN_AUDIT_LOG : performs
+CAFES ||--o{ CAFE_IMAGES : has
+CAFES ||--o{ CAFE_SOCIAL_LINKS : has
+CAFES ||--o{ OPENING_HOURS : has
+
+CAFES ||--o{ CAFE_AMENITIES : assigned
+AMENITIES ||--o{ CAFE_AMENITIES : contains
+
+CAFES ||--o{ CAFE_VIBE_SCORES : scored
+VIBE_TAGS ||--o{ CAFE_VIBE_SCORES : defines
+
+USERS ||--o{ REVIEWS : writes
+CAFES ||--o{ REVIEWS : receives
+
+USERS ||--o{ FAVORITES : saves
+CAFES ||--o{ FAVORITES : saved_as
+
+USERS ||--o{ REPORTS : reports
+CAFES ||--o{ REPORTS : reported_for
+USERS |o--o{ REPORTS : handles
+
+note bottom of CAFE_VIBE_SCORES
+score nằm trong khoảng 0.000 đến 1.000
+Ví dụ:
+- study = 0.920
+- affordable = 0.850
+- photography = 0.700
+- drink_quality = 0.810
+end note
+
+@enduml

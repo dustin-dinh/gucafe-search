@@ -1,0 +1,1 @@
+"""Cafe data repositories."""
