@@ -25,3 +25,20 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local open-POI ingestion artifacts
+.venv-ingestion/
+__pycache__/
+*.pyc
+data/raw/
+data/cache/
+data/processed/
+data/boundaries/*.geojson
+data/exports/*.csv
+data/exports/ATTRIBUTION.md
+data/reports/*.csv
+data/reports/*.json
+data/reports/*.md
+*.parquet
+*.geoparquet
+*.duckdb

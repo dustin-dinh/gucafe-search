@@ -18,6 +18,8 @@ System; production cloud vẫn chờ credentials và public deployment.
 - Admin Bearer JWT với Argon2, role lấy từ PostgreSQL và trang đăng nhập riêng.
 - Admin CRUD quán, ảnh URL, social links, giờ mở cửa, tiện ích và điểm gu.
 - Import JSON có dry-run/giới hạn record; migration tracking có checksum.
+- Batch ingestion local từ Overture Maps + OpenStreetMap, chuẩn hóa/classify/
+  deduplicate và xuất CSV candidate UTF-8 BOM để review thủ công.
 
 ## Công nghệ
 
@@ -48,6 +50,8 @@ Backend tuân theo `Route → Service → Repository`. Xem thêm
 frontend/    React application
 backend/     FastAPI application
 database/    PostgreSQL/PostGIS migration và seed
+ingestion/   Batch job open-POI độc lập, không ghi production database
+data/        Cache/output local; crawl artifacts không commit
 docs/        Kiến trúc, API, deployment, roadmap và sơ đồ
 scripts/     Script dev và quality gate cho Windows/Unix
 ```
@@ -166,6 +170,23 @@ cd ..\backend
 | `ADMIN_IMPORT_MAX_RECORDS` | `500` | Giới hạn record mỗi import |
 
 Không commit `.env` hoặc secret.
+
+## Crawl open-POI candidate
+
+Pipeline chỉ dùng Overture Maps Places và OpenStreetMap/Overpass, không gọi
+Google Maps/Google Places và không tự publish vào bảng `cafes`.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m venv .venv-ingestion
+.\.venv-ingestion\Scripts\python.exe -m pip install -r ingestion\requirements.txt
+.\.venv-ingestion\Scripts\python.exe -m ingestion.cli crawl-hcm `
+  --output data\exports\hcm_cafe_candidates.csv
+```
+
+Xem [ingestion README](ingestion/README.md),
+[thiết kế ingestion](docs/data-ingestion-design.md) và
+[hướng dẫn review CSV](docs/csv-review-guide.md). Output là candidate chưa xác
+minh và được giữ local, không commit mặc định.
 
 ## API endpoints
 

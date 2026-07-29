@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Thêm pipeline open-POI local cho Overture Maps Places và OpenStreetMap/
+  Overpass: boundary, cache, normalization, rule-based classification,
+  spatial/fuzzy deduplication, CSV UTF-8 BOM, report và review sample.
+- Bổ sung unit test offline cho schema Overture cũ/mới, Overpass node/way/
+  relation, tiếng Việt, phone/address/URL, distance, dedup và CSV contract.
+- Crawl TP.HCM với Overture release `2026-07-22.0` và OSM, xuất 33.304
+  candidate local chưa xác minh; output crawl được ignore Git.
 - Sửa Render Blueprint monorepo để Dockerfile/context đúng theo `rootDir`.
 - Mở rộng production smoke test cho health contract V0.2, anonymous admin 401,
   direct admin route, authorized GET và invalid-origin CORS.
