@@ -9,7 +9,7 @@ Backend dùng giá trị mặc định hoặc:
 
 ```env
 APP_NAME=GuCafe API
-APP_VERSION=0.1.0
+APP_VERSION=0.2.0
 APP_ENV=development
 DEBUG=false
 DATA_SOURCE=mock
@@ -48,16 +48,20 @@ frontend.
 | Biến | Giá trị |
 |---|---|
 | `APP_NAME` | `GuCafe API` |
-| `APP_VERSION` | `0.1.0` |
+| `APP_VERSION` | `0.2.0` |
 | `APP_ENV` | `production` |
 | `DEBUG` | `false` |
 | `DATA_SOURCE` | `postgres` |
 | `DATABASE_URL` | Secret Supabase connection string |
+| `JWT_SECRET` | Secret ngẫu nhiên do Render tạo hoặc secret manager cung cấp |
+| `JWT_ALGORITHM` | `HS256` |
+| `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` | `60` |
 | `CORS_ORIGINS` | URL Vercel staging, không có dấu `/` cuối |
 | `LOG_LEVEL` | `INFO` |
 
-`DATABASE_URL` và `CORS_ORIGINS` được khai báo `sync: false` trong Blueprint để
-Render yêu cầu nhập qua Dashboard thay vì commit giá trị.
+`DATABASE_URL` và `CORS_ORIGINS` được khai báo `sync: false`; `JWT_SECRET` dùng
+`generateValue: true` trong Blueprint. Không sao chép các giá trị này vào source
+hoặc frontend.
 
 ## Vercel staging
 

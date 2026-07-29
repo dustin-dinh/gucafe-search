@@ -80,6 +80,12 @@ Supabase/Render/Vercel/public CORS/browser visual: NOT RUN cho đến khi có
 credential và public URL. Local migration 001→002, seed hai lần, PostGIS checks,
 Docker build, mock smoke và PostgreSQL smoke: PASS.
 
+Revalidation 2026-07-29: frontend 15/15, backend 29 pass/9 integration skip,
+local PostgreSQL integration 9/9, migration tracking 2, cafe 12, vibe 4,
+PostGIS 3.4, Docker Compose config và image build PASS. Secret scan không thấy
+credential thật. Cloud/admin production/visual vẫn NOT RUN vì credential,
+connection string và public URL đều không có.
+
 ## 19. Definition of Done
 
 `PHASE 2 CODE STATUS: COMPLETED` sau khi Git push thành công.

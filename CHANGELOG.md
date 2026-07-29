@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+- Sửa Render Blueprint monorepo để Dockerfile/context đúng theo `rootDir`.
+- Mở rộng production smoke test cho health contract V0.2, anonymous admin 401,
+  direct admin route, authorized GET và invalid-origin CORS.
+- Bổ sung production acceptance/report và hướng dẫn deploy thủ công cho
+  Supabase, Render, Vercel khi môi trường không có credentials.
+
 ## [0.2.0] - 2026-07-28
 
 - Thêm Argon2 password hashing, JWT Bearer auth, database-backed admin role và

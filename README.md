@@ -1,8 +1,8 @@
 # GuCafe Finder
 
-GuCafe Finder giúp tìm quán cà phê theo vị trí và “gu quán”. Bản V0.1 là
-foundation chạy local ngay bằng dữ liệu mock, đồng thời chuẩn bị đường nâng cấp
-lên Supabase PostgreSQL/PostGIS.
+GuCafe Finder giúp tìm quán cà phê theo vị trí và “gu quán”. Bản V0.2 chạy
+local bằng dữ liệu mock hoặc PostgreSQL/PostGIS và đã hoàn tất code Data & Admin
+System; production cloud vẫn chờ credentials và public deployment.
 
 ## Tính năng V0.2
 
@@ -153,7 +153,7 @@ cd ..\backend
 |---|---|---|
 | `VITE_API_BASE_URL` | `http://localhost:8000/api/v1` | Base URL frontend |
 | `APP_NAME` | `gucafe-api` | Tên service |
-| `APP_VERSION` | `0.1.0` | Phiên bản API |
+| `APP_VERSION` | `0.2.0` | Phiên bản API |
 | `APP_ENV` | `development` | Môi trường |
 | `DEBUG` | `false` | FastAPI debug |
 | `DATA_SOURCE` | `mock` | `mock` hoặc `postgres` |
@@ -209,11 +209,13 @@ không tạo password mặc định. Mở `/admin/login` để đăng nhập.
 
 Xem [deployment](docs/deployment.md), [Supabase setup](docs/supabase-setup.md),
 [environment variables](docs/environment-variables.md) và
-[acceptance checklist](docs/phase-0-1-acceptance.md). Kết quả kiểm tra mới nhất:
-[pre-deployment audit](docs/pre-deployment-audit.md).
+[production acceptance](docs/production-acceptance.md). Kết quả chạy deployment
+mới nhất: [production deployment report](docs/production-deployment-report.md).
 
 ## Trạng thái và roadmap
 
 V0.2 hoàn thành code Phase 2 Data & Admin System. Review/favorite, ranking AI và
-natural-language search chưa triển khai. Production vẫn cần Supabase staging,
-Render, Vercel và visual smoke thủ công. Roadmap: [docs/phases.md](docs/phases.md).
+natural-language search chưa triển khai. Trạng thái production hiện tại là
+`READY_FOR_MANUAL_DEPLOYMENT`: Supabase, Render, Vercel và visual smoke chưa
+chạy vì môi trường không có credentials/public URL. Roadmap:
+[docs/phases.md](docs/phases.md).

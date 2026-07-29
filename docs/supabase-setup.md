@@ -1,8 +1,9 @@
 # Supabase staging setup
 
-`database/migrations/001_initial_schema.sql` là nguồn sự thật duy nhất của
-database schema V0.1. Alembic hiện chỉ là scaffold và không được dùng song song
-để tạo schema khác.
+`database/migrations/001_initial_schema.sql` và
+`database/migrations/002_admin_system.sql` là nguồn sự thật của database schema
+V0.2. Alembic hiện chỉ là scaffold và không được dùng song song để tạo schema
+khác.
 
 ## 1. Tạo project và lấy connection string
 
@@ -36,8 +37,9 @@ $env:DATABASE_URL = "<SUPABASE_DATABASE_URL>"
 .\scripts\database.ps1 smoke-test
 ```
 
-Runner chỉ in trạng thái kết nối, không in connection string. Migration tạo
-`postgis` và `pgcrypto`; không bật `vector` trong V0.1.
+Runner chỉ in trạng thái kết nối, không in connection string. Migration 001 tạo
+`postgis` và `pgcrypto`; migration 002 thêm migration tracking/checksum và
+admin/audit fields. Không bật `vector` trong V0.2.
 
 Kiểm tra thủ công bằng SQL Editor:
 
@@ -107,11 +109,13 @@ Sau đó chạy lại `migrate`, `seed`, `check`, `smoke-test`. Không drop toà
 
 ## 5. RLS và Auth
 
-Backend V0.1 kết nối bằng PostgreSQL connection string và chưa dùng Supabase
-Auth/Data API. Không thêm policy RLS giả tạo ở phase này. Thiết kế Auth/RLS,
-roles và write access thuộc Phase 2.
-# Phase 2
+Backend V0.2 kết nối bằng PostgreSQL connection string và chưa dùng Supabase
+Auth/Data API. Admin auth/authorization do FastAPI xử lý; không thêm policy RLS
+giả tạo hoặc service-role key vào frontend.
 
-Sau migration 001, chạy migration 002 bằng database runner để tạo migration
-tracking/checksum và admin audit fields. Không tạo admin bằng SQL seed; dùng
-`backend/scripts/create_admin.py` với password prompt ẩn.
+## 6. Admin V0.2
+
+Sau migration 001–002 và seed, tạo admin bằng
+`backend/scripts/create_admin.py` với password prompt ẩn. Không tạo admin bằng
+SQL seed, không truyền password qua command line và không dùng password mặc
+định.
